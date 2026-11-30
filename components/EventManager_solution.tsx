@@ -2,16 +2,11 @@
 "use client";
 
 import { useState } from "react";
-
-type Event = { id: number; title: string; date: string };
+import { events as initialEvents, type Event } from "@/lib/events";
 
 export default function EventManagerSolution() {
-  // 1. Events in state (source of truth)
-  const [events, setEvents] = useState<Event[]>([
-    { id: 1, title: "Hackathon", date: "2026-12-05" },
-    { id: 2, title: "Next.js Workshop", date: "2026-12-12" },
-    { id: 3, title: "Career Day", date: "2026-12-20" },
-  ]);
+  // 1. Events in state (source of truth), starting from the shared data
+  const [events, setEvents] = useState<Event[]>(initialEvents);
 
   // 2. Live search: query is state, filtered is computed on each render
   const [query, setQuery] = useState("");
@@ -29,6 +24,8 @@ export default function EventManagerSolution() {
       id: Date.now(),
       title: title.trim(),
       date: new Date().toISOString().slice(0, 10),
+      location: "TBA",
+      description: "No description yet.",
     };
     setEvents([...events, newEvent]);
     setTitle("");
