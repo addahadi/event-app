@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { events as initialEvents, type Event } from "@/lib/events";
 
 export default function EventManagerSolution() {
@@ -60,12 +61,15 @@ export default function EventManagerSolution() {
       ) : (
         <ul className="space-y-2">
           {filtered.map((event) => (
-            <li
-              key={event.id}
-              className="flex justify-between rounded-lg border p-3"
-            >
-              <span>{event.title}</span>
-              <span className="text-gray-500">{event.date}</span>
+            <li key={event.id}>
+              {/* Each card is now a Link to its own page: /events/1, /events/2 ... */}
+              <Link
+                href={`/events/${event.id}`}
+                className="flex justify-between rounded-lg border p-3 hover:border-sky-500"
+              >
+                <span>{event.title}</span>
+                <span className="text-gray-500">{event.date}</span>
+              </Link>
             </li>
           ))}
         </ul>
